@@ -555,7 +555,7 @@ void hmr_tmr_performance_section(void (*function_handle)()) {
       "sll %[core_id], %[core_id], " QU(HMR_CORE_SLL) " \n\t"
       "add %[core_id], %[core_id], sp \n\t"
       "lw sp, " QU(HMR_CORE_REGS_SP_STORE_REG_OFFSET) "(%[core_id]) \n\t"
-    : : [core_id] "r" (my_core_id) : "memory");
+    : [core_id] "+r" (my_core_id) : : "memory");
     eu_evt_maskSet((1<<PULP_DISPATCH_EVENT) | (1<<PULP_MUTEX_EVENT) | (1<<PULP_HW_BAR_EVENT));
   }
 
@@ -657,7 +657,7 @@ void hmr_dmr_performance_section(void (*function_handle)()) {
       "sll %[core_id], %[core_id], " QU(HMR_CORE_SLL) " \n\t"
       "add %[core_id], %[core_id], sp \n\t"
       "lw sp, " QU(HMR_CORE_REGS_SP_STORE_REG_OFFSET) "(%[core_id]) \n\t"
-    : : [core_id] "r" (my_core_id) : "memory");
+    : [core_id] "+r" (my_core_id) : : "memory");
     eu_evt_maskSet((1<<PULP_DISPATCH_EVENT) | (1<<PULP_MUTEX_EVENT) | (1<<PULP_HW_BAR_EVENT));
   }
 
